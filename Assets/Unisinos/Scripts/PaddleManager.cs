@@ -1,0 +1,61 @@
+using UnityEngine;
+
+namespace Pong
+{
+
+	public interface IPaddleManager
+	{
+		bool isLeft { get; set; }
+
+		void MoveUp();
+		void MoveDown();
+	}
+
+
+	public class PaddleManager : MonoBehaviour, IPaddleManager
+	{
+		private static  float _speed = 0.25f;
+
+		public bool isLeft { get; set; }
+
+		private KeyCode _upKey;
+		private KeyCode _downKey;
+
+		public void Start()
+		{
+			_upKey = isLeft ? KeyCode.W : KeyCode.UpArrow;
+			_downKey = isLeft ? KeyCode.S : KeyCode.DownArrow;
+		}
+
+		public void Update()
+		{
+			if (Input.GetKey(_upKey))
+				MoveUp();
+			else if (Input.GetKey(_downKey))
+				MoveDown();
+		}
+
+		public void MoveUp()
+		{
+			transform.Translate(Vector2.up * _speed);
+			if (transform.position.y > 4f)
+			{
+				Vector3 p = transform.position;
+				p.y = 4f;
+				transform.position = p;
+			}
+		}
+
+		public void MoveDown()
+		{
+			transform.Translate(-Vector2.up * _speed);
+			if (transform.position.y < -4f)
+			{
+				Vector3 p = transform.position;
+				p.y = -4f;
+				transform.position = p;
+			}
+		}
+	}
+
+}
